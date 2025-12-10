@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup — Food Fusion Blog</title>
+<style>
+    body{
+        margin:0; font-family:Poppins, sans-serif;
+        background:#fff5ee; display:flex; justify-content:center; align-items:center;
+        height:100vh;
+    }
+    .box{
+        width:350px; background:white; padding:30px;
+        border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+    h2{
+        color:#ff7f50; text-align:center; margin-bottom:20px;
+    }
+    input{
+        width:100%; padding:12px; border:1px solid #ccc;
+        border-radius:8px; margin:10px 0; font-size:15px;
+    }
+    button{
+        width:100%; padding:12px; background:#ff7f50;
+        color:white; border:none; border-radius:8px;
+        font-size:16px; cursor:pointer; margin-top:10px;
+    }
+    button:hover{ background:#ff6633; }
+    a{
+        text-decoration:none; color:#ff7f50; font-size:14px;
+    }
+    .links{
+        text-align:center; margin-top:15px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+
+        <button type="submit">Signup</button>
+    </form>
+
+    <div class="links">
+        <p>Already have an account? <a href="login.html">Login</a></p>
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+</div>
+
+</body>
+</html>

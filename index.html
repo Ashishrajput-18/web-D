@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Fusion Blog</title>
+
+<style>
+    body{
+        font-family: 'Poppins', sans-serif; 
+        background:#fff9f2; 
+        color:#333;
+        margin:0;
+        padding:0;
+    }
+    header{
+        background:#ff7f50; 
+        padding:20px; 
+        color:white; 
+        position:sticky; 
+        top:0; 
+        z-index:1000;
+        display:flex; 
+        justify-content:space-between; 
+        align-items:center;
+    }
+    nav a{
+        color:white; 
+        margin:0 15px; 
+        text-decoration:none; 
+        font-weight:600;
+    }
+    .auth-buttons button{
+        margin:0 5px;
+        padding:8px 15px; 
+        background:white; 
+        color:#ff7f50;
+        font-weight:600;
+        border:none; 
+        border-radius:5px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+    .auth-buttons button:hover{
+        background:#ffe1d6;
+    }
+    .hero{
+        height:60vh; 
+        background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1500&q=80') center/cover;
+        display:flex; 
+        justify-content:center; 
+        align-items:center; 
+        text-align:center; 
+        color:white;
+    }
+    .hero h1{
+        font-size:3.5rem; 
+        text-shadow:2px 2px 10px black;
+    }
+    .section{
+        padding:60px; 
+        max-width:1100px; 
+        margin:auto;
+    }
+    h2{
+        color:#ff7f50; 
+        margin-bottom:20px;
+    }
+    .recipes-grid{
+        display:grid; 
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    /* ---------- RESPONSIVE IMAGE FIX ---------- */
+   .card img {
+    width: 100%;
+    height: 180px;     /* FORCE SAME HEIGHT FOR ALL */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+    .card{
+        background:white; 
+        padding:15px; 
+        border-radius:10px; 
+        box-shadow:0 2px 7px rgba(0,0,0,0.1);
+        transition:0.3s; 
+        text-decoration:none;
+        color:#333;
+        display:block;
+    }
+    .card:hover{
+        transform:scale(1.05);
+    }
+    .card button{
+        margin-top:10px;
+        padding:10px 15px;
+        background:#ff7f50;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-weight:600;
+        width:100%;
+    }
+
+    
+
+    footer{
+        background:#333; 
+        color:white; 
+        text-align:center; 
+        padding:20px; 
+        margin-top:50px;
+    }
+    .recommend-box{
+        background:#ffe1d6; 
+        padding:20px; 
+        border-radius:10px; 
+        margin-top:30px;
+    }
+    .contact-box{
+        background:white; 
+        padding:20px; 
+        border-radius:10px; 
+        box-shadow:0 2px 7px rgba(0,0,0,0.1);
+        margin-top:40px;
+    }
+    .contact-box input, 
+    .contact-box textarea{
+        width:100%; 
+        padding:12px; 
+        margin:10px 0; 
+        border:1px solid #ccc; 
+        border-radius:5px;
+    }
+    .contact-box button{
+        padding:12px 20px; 
+        background:#ff7f50; 
+        color:white;
+        border:none; 
+        border-radius:5px; 
+        cursor:pointer; 
+        font-size:16px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 style="margin:0;">Food Fusion Blog</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="recipe1.html">Recipe 1</a>
+        <a href="recipe2.html">Recipe 2</a>
+        <a href="recipe3.html">Recipe 3</a>
+        <a href="recommendations.html">Recommendations</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="auth-buttons">
+        <button onclick="location.href='login.html'">Login</button>
+        <button onclick="location.href='signup.html'">Signup</button>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>Discover Flavors. Feel the Fusion.</h1>
+</div>
+
+<div class="section">
+    <h2>Featured Recipes</h2>
+
+    <div class="recipes-grid">
+
+        <!-- Recipe 1 -->
+        <a href="recipe1.html" class="card">
+            <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" alt="Pasta">
+           
+
+            <h3>Creamy Garlic Pasta</h3>
+            <p>Aromatic, rich, and unbelievably smooth.</p>
+            <button>View Recipe</button>
+        </a>
+
+        <!-- Recipe 2 -->
+        <a href="recipe2.html" class="card">
+            <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=600&q=80" alt="Veggie Wrap">
+           
+            <h3>Spicy Veggie Wrap</h3>
+            <p>Healthy, fresh, and packed with flavor.</p>
+            <button>View Recipe</button>
+        </a>
+
+        <!-- Recipe 3 -->
+        <a href="recipe3.html" class="card">
+            <img src="chocolate.jpg" alt="Lava Cake">
+            
+            <h3>Chocolate Lava Cake</h3>
+            <p>Melts in your mouth every single time.</p>
+            <button>View Recipe</button>
+        </a>
+
+    </div>
+
+    <div class="recommend-box">
+        <h2>Today's Recommendation</h2>
+        <p id="recommend-text">Loading recommendation...</p>
+    </div>
+
+    <div class="contact-box">
+        <h2>Contact Us</h2>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Email Address">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button onclick="alert('Message Submitted!')">Submit</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 Food Fusion Blog — Made with Love 🍽️
+</footer>
+
+<script>
+const recommendations = [
+    "Try our NEW Cheesy Nacho Bowl — perfect for evenings!",
+    "Healthy Tip: Add more greens to every meal for a fresh kick!",
+    "Recommended Today: Honey–Glazed Chicken with lemon rice!",
+    "Chef’s Special: Mango Chili Salsa — sweet yet spicy!",
+    "Snack Idea: Air-fried potato wedges with garlic dip!"
+];
+
+document.getElementById("recommend-text").innerText =
+    recommendations[Math.floor(Math.random() * recommendations.length)];
+</script>
+
+</body>
+</html>

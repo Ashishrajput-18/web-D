@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Price Calculator</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        padding:20px;
+    }
+    .container{
+        background:white;
+        width:450px; 
+        margin:auto;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.2);
+    }
+    h2{text-align:center;}
+    label{font-weight:bold; display:block; margin-top:15px;}
+    select, input{
+        width:100%;
+        padding:8px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+    button{
+        padding:10px;
+        width:48%;
+        margin-top:20px;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:bold;
+    }
+    #calculate{background:#28a745; color:white;}
+    #reset{background:#dc3545; color:white;}
+    .error{color:red; margin-top:10px;}
+    .result{
+        background:#e8ffe8;
+        padding:15px;
+        margin-top:20px;
+        border-radius:8px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Product Price Calculator</h2>
+
+    <label>Choose Product:</label>
+    <select id="product">
+        <option value="">-- Select --</option>
+        <option value="499">Product A — ₹499</option>
+        <option value="1299">Product B — ₹1299</option>
+        <option value="2399">Product C — ₹2399</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="qty" placeholder="Enter quantity">
+
+    <label>Discount Type:</label>
+    <select id="discountType">
+        <option value="none">No Discount</option>
+        <option value="percent">Percentage (%)</option>
+        <option value="flat">Flat (₹)</option>
+    </select>
+
+    <label>Discount Value:</label>
+    <input type="number" id="discountValue" placeholder="Enter discount value (optional)">
+
+    <label>Coupon Code:</label>
+    <input type="text" id="coupon" placeholder="Enter SAVE10 or FLAT50">
+
+    <div class="error" id="error"></div>
+
+    <button id="calculate">Calculate</button>
+    <button id="reset">Reset</button>
+
+    <div class="result" id="result" style="display:none;"></div>
+</div>
+
+<script>
+document.getElementById("calculate").onclick = function() {
+
+    let price = parseFloat(document.getElementById("product").value);
+    let qty = parseInt(document.getElementById("qty").value);
+    let type = document.getElementById("discountType").value;
+    let discountVal = parseFloat(document.getElementById("discountValue").value) || 0;
+    let coupon = document.getElementById("coupon").value.trim().toUpperCase();
+    let error = document.getElementById("error");
+
+    error.innerHTML = "";
+    document.getElementById("result").style.display = "none";
+
+    // VALIDATION
+    if (!price) return error.innerHTML = "Please select a product.";
+    if (!qty || qty <= 0 || !Number.isInteger(qty))
+        return error.innerHTML = "Quantity must be a whole number greater than 0.";
+
+    if (type === "percent" && (discountVal < 0 || discountVal > 100))
+        return error.innerHTML = "Percentage discount must be between 0 and 100.";
+
+    if (type === "flat" && discountVal < 0)
+        return error.innerHTML = "Flat discount must be 0 or more.";
+
+    // Calculation
+    let subtotal = price * qty;
+
+    // DISCOUNT
+    let discountAmount = 0;
+    if (type === "percent") {
+        discountAmount = subtotal * (discountVal / 100);
+    } 
+    else if (type === "flat") {
+        if (discountVal > subtotal)
+            return error.innerHTML = "Flat discount cannot exceed subtotal.";
+        discountAmount = discountVal;
+    }
+
+    // COUPON
+    let couponAmount = 0;
+    if (coupon === "SAVE10") {
+        couponAmount = (subtotal - discountAmount) * 0.10;
+    } 
+    else if (coupon === "FLAT50") {
+        if (subtotal - discountAmount < 50)
+            return error.innerHTML = "Coupon value exceeds payable amount.";
+        couponAmount = 50;
+    } 
+    else if (coupon !== "") {
+        return error.innerHTML = "Invalid coupon code.";
+    }
+
+    // TAXABLE
+    let taxable = subtotal - discountAmount - couponAmount;
+
+    if (taxable < 0) taxable = 0;
+
+    let tax = taxable * 0.18;
+    let total = taxable + tax;
+
+    // OUTPUT
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        <h3>Price Breakdown</h3>
+        Product Price: ₹${price}<br>
+        Quantity: ${qty}<br><br>
+
+        Subtotal: ₹${subtotal.toFixed(2)}<br>
+        Discount Applied: -₹${discountAmount.toFixed(2)}<br>
+        Coupon Discount: -₹${couponAmount.toFixed(2)}<br><br>
+
+        Taxable Amount: ₹${taxable.toFixed(2)}<br>
+        Tax (18%): ₹${tax.toFixed(2)}<br><hr>
+
+        <b>Grand Total: ₹${total.toFixed(2)}</b><br><br>
+        <span style="color:green; font-weight:bold;">Calculation Successful!</span>
+    `;
+};
+
+// RESET
+document.getElementById("reset").onclick = function() {
+    document.getElementById("product").value = "";
+    document.getElementById("qty").value = "";
+    document.getElementById("discountType").value = "none";
+    document.getElementById("discountValue").value = "";
+    document.getElementById("coupon").value = "";
+    document.getElementById("error").innerHTML = "";
+    document.getElementById("result").style.display = "none";
+};
+</script>
+
+</body>
+</html>
